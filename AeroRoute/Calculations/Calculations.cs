@@ -16,11 +16,11 @@ namespace AeroRoute.Calculations
             }
 
 
-            if (!(-90.0 <= depLat) || !(90 >= depLat) || !(-90.0 <= arrLat) || (90.0 >=arrLat))
+            if (!(-90.0 <= depLat) || !(90 >= depLat) || !(-90.0 <= arrLat) || !(90.0 >=arrLat))
             {
                 throw new ArgumentException("Lattitude must be between -90 and 90.");
             }
-            if (!(-180.0 <= depLon) || !(180.0 >= depLon) || (-180.0 <= arrLon) || !(180.0 >= arrLon))
+            if (!(-180.0 <= depLon) || !(180.0 >= depLon) || !(-180.0 <= arrLon) || !(180.0 >= arrLon))
             {
                 throw new ArgumentException("Longitude must be between -180 and 180");
             }
@@ -32,7 +32,7 @@ namespace AeroRoute.Calculations
             double radArrLon = arrLon * (pi /180.0);
             
             double deltaLat = radArrLat - radDepLat;
-            double deltaLon = arrLon - radDepLon;
+            double deltaLon = radArrLon - radDepLon;
             
             const double R = 3440.07; // Where R - the approximate average radius of the Earth
 
@@ -52,7 +52,7 @@ namespace AeroRoute.Calculations
             }
 
             // Convert the haversine term to a central angle, then scale it by Earth's radius in nautical miles.
-            double c = Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a)); // Where C is central angle
+            double c = 2 * Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a)); // Where C is central angle
 
             double distance = c * R;
             

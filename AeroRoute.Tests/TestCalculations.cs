@@ -6,12 +6,13 @@ namespace AeroRoute.Tests;
 
 public class TestCalculations
 {
-    [Fact]
-    public static void TestCalculations_CalculateHarversineDistance()
+    [Theory]
+    [InlineData(0.0, 0.0, 0.0, 0.0, 0.0)]
+    [InlineData(0.0, 0.0, 0.0, 1.0, 60.04)]
+    public static void TestCalculations_CalculateHarversineDistance(double depLat, double depLon, double arrLat, double arrLon, double expected)
     {
         var harversine = new AeroRoute.Calculations.Calculations();
-        Assert.Equal(0, harversine.CalculateHarversineDistance(0, 0, 0, 0));
-
+        Assert.Equal(expected, harversine.CalculateHarversineDistance(depLat, depLon, arrLat, arrLon), 2);
     }
     [Fact]
     public static void TestCalculations_CalculateHarversineRejectsNonFiniteValues()
