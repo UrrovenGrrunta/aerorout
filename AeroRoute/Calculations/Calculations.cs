@@ -16,7 +16,7 @@ namespace AeroRoute.Calculations
             }
 
 
-            if (!(-90.0 <= depLat) || !(90 >= depLat) || !(-90.0 <= arrLat) || !(90.0 >=arrLat))
+            if (!(-90.0 <= depLat) || !(90 >= depLat) || !(-90.0 <= arrLat) || !(90.0 >= arrLat))
             {
                 throw new ArgumentException("Lattitude must be between -90 and 90.");
             }

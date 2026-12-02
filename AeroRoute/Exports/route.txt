@@ -1,0 +1,9 @@
+-------------- AeroRoute --------------
+------ Beginning of Flight Plan -------
+Route: UKBB DCT EGLL
+Departure: Boryspil International Airport
+Arrival: London Heathrow Airport
+Distance: 1179.90 NM
+Ground speed: 250.00 KT
+Estimated flight time: 04:43
+-------- End of Flight Plan -----------

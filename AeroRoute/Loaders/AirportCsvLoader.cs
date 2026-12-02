@@ -26,11 +26,13 @@ namespace AeroRoute.Loaders
             string[] columns = parser.ReadFields()
                 ?? throw new FormatException("Invalid CSV row.");
 
+            int offset = columns.Length == 12 ? 1 : 0;
+
             Airport airport = new Airport(
-                Icao: columns[9],
-                Name: columns[2],
-                Latitude: double.Parse(columns[3]),
-                Longitude: double.Parse(columns[4])
+                Icao: columns[9 + offset],
+                Name: columns[3],
+                Latitude: double.Parse(columns[3 + offset]),
+                Longitude: double.Parse(columns[4 + offset])
             );
 
             return airport;
