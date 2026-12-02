@@ -24,12 +24,12 @@ namespace AeroRoute.Calculations
             {
                 throw new ArgumentException("Longitude must be between -180 and 180");
             }
-            
-            double radDepLat = depLat;
-            double radDepLon = 0.0;
-            double radArrLat = 0.0;
-            double radArrLon = 0.0;
-            double deltaLat = arrLat - depLat;
+            const double pi = Math.PI;
+            double radDepLat = depLat * (pi / 180.0);
+            double radDepLon = depLon * (pi /180.0);
+            double radArrLat = arrLat * (pi /180.0);
+            double radArrLon = arrLon * (pi /180.0);
+            double deltaLat = radArrLat - raddepLat;
             double delttoLon = arrLon - arrLat;
             
             double distance = 0.0;
