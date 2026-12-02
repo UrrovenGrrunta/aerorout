@@ -69,10 +69,14 @@ public class Program
 
             Console.WriteLine($"Estimated flight time: {flightTime:hh\\:mm}");
 
+            Console.Write("Export flight plan to TXT? (Y/N): ");
+            string? exportChoice = Console.ReadLine();
 
-            
-            Console.WriteLine($"Route exported to: {RouteExporter.Export(airportDep, airportArr, distance, groundSpeed, flightTime)}");
-            
+            if (exportChoice?.Trim().Equals("Y", StringComparison.OrdinalIgnoreCase) == true)
+            {
+                Console.WriteLine($"Route exported to: {RouteExporter.Export(airportDep, airportArr, distance, groundSpeed, flightTime)}");
+            }
+
         }
 
         catch (ArgumentException ex)

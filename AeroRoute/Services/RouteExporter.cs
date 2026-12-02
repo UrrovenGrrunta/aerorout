@@ -14,7 +14,7 @@ namespace AeroRoute.Services
 
            string path = Path.Combine(
                 Directory.GetCurrentDirectory(),
-                "Exports",
+                "xports",
                 "route.txt"
             );
 

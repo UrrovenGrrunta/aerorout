@@ -30,7 +30,7 @@ namespace AeroRoute.Loaders
 
             Airport airport = new Airport(
                 Icao: columns[9 + offset],
-                Name: columns[3],
+                Name: columns[2 + offset],
                 Latitude: double.Parse(columns[3 + offset]),
                 Longitude: double.Parse(columns[4 + offset])
             );
