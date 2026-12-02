@@ -1,3 +1,5 @@
+# IDE user-specific files
+.idea/
 # Visual Studio user-specific files
 .vs/
 *.suo
