@@ -30,8 +30,15 @@ namespace AeroRoute.Tests
         [InlineData(null)]
         public void TestAirportLookup_GetAirportIncorrectData(string? input)
         {
-            Assert.Throws<ArgumentException>(() =>
-                Validators.ValidateGroundSpeed(input)
+            AirportLookup airportLookup = new AirportLookup();
+            AirportCsvLoader loader = new AirportCsvLoader();
+            string path = Path.Combine(
+                AppContext.BaseDirectory,
+                "Data",
+                "airports_test.csv"
+            );
+            Assert.Throws<ArgumentException>(() => 
+                airportLookup.GetAirport(loader.LoadAirports(path), input)
             );
         }
     }
