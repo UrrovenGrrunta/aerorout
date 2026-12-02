@@ -15,6 +15,8 @@ namespace AeroRoute.Loaders
         }
         public Airport ParseAirport(string line)
         {
+            // CSV fields can contain commas inside quotes (e.g. "Ingliston, Edinburgh").
+            // TextFieldParser preserves those fields instead of splitting them apart.
             using var reader = new StringReader(line);
             using var parser = new TextFieldParser(reader);
 
@@ -37,6 +39,7 @@ namespace AeroRoute.Loaders
         {
             var file = LoadAirportCsv(path);
             Dictionary<string, Airport> airportDictionary = new();
+            // Skip the CSV header and index each parsed airport by its ICAO code.
             foreach (var line in file.Skip(1)) 
             {
                 Airport airport = ParseAirport(line);

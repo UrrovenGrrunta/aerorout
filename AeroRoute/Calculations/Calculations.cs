@@ -24,6 +24,7 @@ namespace AeroRoute.Calculations
             {
                 throw new ArgumentException("Longitude must be between -180 and 180");
             }
+            // Haversine uses radians, while airport coordinates are stored in degrees.
             const double pi = Math.PI;
             double radDepLat = depLat * (pi / 180.0);
             double radDepLon = depLon * (pi /180.0);
@@ -35,9 +36,11 @@ namespace AeroRoute.Calculations
             
             const double R = 3440.07; // Where R - the approximate average radius of the Earth
 
+            // Combine latitude and longitude differences to calculate the haversine term.
             double part_one = Math.Pow(Math.Sin(deltaLat / 2), 2);
             double part_two = Math.Cos(radDepLat) * Math.Cos(radArrLat) * Math.Pow(Math.Sin(deltaLon / 2), 2);
             double a = part_two + part_one;
+            // Floating-point rounding can push a slightly outside [0, 1], making sqrt(1 - a) invalid.
             if (a < 0.0)
             {
                 a = 0.0;
@@ -48,6 +51,7 @@ namespace AeroRoute.Calculations
                 a = 1.0;
             }
 
+            // Convert the haversine term to a central angle, then scale it by Earth's radius in nautical miles.
             double c = Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a)); // Where C is central angle
 
             double distance = c * R;
