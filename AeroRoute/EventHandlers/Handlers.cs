@@ -6,7 +6,7 @@ namespace AeroRoute.EventHandlers
     {
         public void OnRouteExported(object? sender, EventArgs e)
         {
-            Console.WriteLine("Route exported successful!");
+            Console.WriteLine("Route exported successfully!");
         }
 
         public void OnRouteCalculated(object? sender, EventArgs e)

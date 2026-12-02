@@ -2,7 +2,6 @@
 using AeroRoute.Models;
 using AeroRoute.Services;
 using System;
-using System.Net;
 
 namespace AeroRoute;
 
@@ -65,7 +64,7 @@ public class Program
             Console.WriteLine($"Departure: {airportDep.Name}");
             Console.WriteLine($"Arrival: {airportArr.Name}");
 
-            Console.WriteLine($"Distance: {distance:F2}NM");
+            Console.WriteLine($"Distance: {distance:F2} NM");
 
             Console.WriteLine($"Estimated flight time: {flightTime:hh\\:mm}");
 

@@ -64,7 +64,7 @@ AeroRoute is an independent C#/.NET project for estimating direct flight distanc
 - [x] Raise `RouteCalculated` after completing calculations.
 - [x] Raise `RouteExported` after successfully writing the report.
 - [x] Subscribe two handlers and manually verify their messages.
-- [ ] Correct the directory typo `xports` to the intended `Exports` in `RouteExporter.cs`.
+- [x] Use the intended `Exports` directory in `RouteExporter.cs`.
 - [ ] Add/check explicit exported-content and file-failure test evidence.
 - [ ] Decide whether to exclude the generated flight-plan file from version control.
 

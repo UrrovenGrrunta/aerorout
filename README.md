@@ -39,16 +39,16 @@ Route calculated successfully!
 Route: EGLL DCT EGPD
 Departure: London Heathrow Airport
 Arrival: Aberdeen International Airport
-Distance: 349.41NM
+Distance: 349.41 NM
 Estimated flight time: 01:24
 Export flight plan to TXT? (Y/N): Y
-Route exported successful!
+Route exported successfully!
 Route exported to: ...
 ```
 
 Choose `Y` to export; `N` skips export. Other answers currently also skip export. The file is overwritten on subsequent exports.
 
-**Export location:** The exporter saves relative to the *current working directory*, not the source-file location. With the commands above, the current implementation writes to `AeroRoute/xports/route.txt`. The folder name `xports` is a known typo in the current source and is listed for correction in the roadmap. Running from a different directory changes the destination.
+**Export location:** The exporter saves relative to the *current working directory*, not the source-file location. With the commands above, the current implementation writes to `AeroRoute/Exports/route.txt`. Running from a different directory changes the destination.
 
 The airport CSV files are copied to the application output directory by the project configuration; the program reads `Data/airports_cleared.csv` from `AppContext.BaseDirectory`.
 

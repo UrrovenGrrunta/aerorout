@@ -1,6 +1,5 @@
 ﻿using System;
 using AeroRoute.Models;
-using AeroRoute.EventHandlers;
 
 
 namespace AeroRoute.Services
@@ -10,11 +9,9 @@ namespace AeroRoute.Services
         public event EventHandler? RouteExported;
         public string Export(Airport depAirport, Airport arrAirport, double distance, double groundSpeed, TimeSpan flightTime)
         {
-           var Handlers = new EventHandlers.Handlers();
-
            string path = Path.Combine(
                 Directory.GetCurrentDirectory(),
-                "xports",
+                "Exports",
                 "route.txt"
             );
 
