@@ -1,138 +1,105 @@
 # AeroRoute — Development Roadmap
 
-**Status:** Planning / new implementation  
+**Status:** Core CLI implemented; assessment evidence and final checks pending  
 **Primary branch:** `main`  
 **Version target:** v1.0
 
-AeroRoute is an independent C#/.NET application for estimating a direct flight between two airports. Its initial scope is deliberately limited so it can be completed, tested, and documented for the college assessment while remaining extensible afterwards.
+AeroRoute is an independent C#/.NET project for estimating direct flight distance and time between airports, with optional TXT export. The earlier Python flight-planning project is only a functional reference, not a code port.
 
-The earlier Python flight-planning project is a **functional reference only**: AeroRoute is not a port and does not inherit its architecture or implementation.
+## Agreed scope
 
-## Agreed requirements
-
-### Core functionality
-
-- Accept departure and arrival ICAO airport codes.
-- Look up both airports in a local CSV database loaded into memory at application startup; no network/API access is required for core functionality.
-- Represent each airport as a typed object with readable properties such as `airport.Name`, `airport.Latitude`, and `airport.Longitude`.
-- Use the Haversine formula to calculate direct great-circle distance in nautical miles (NM).
-- Accept user-entered ground speed in knots (kt).
-- Estimate flight time as distance / ground speed.
-- Show the airport names, a direct route such as `EGPD DCT EGLL`, distance to **two decimal places**, and estimated time as `HH:MM` rounded to the nearest minute.
-- Offer export of the calculated route to a `.txt` file containing airport ICAOs, names, distance, ground speed, and estimated time.
-
-### Input and error handling
-
-- ICAO input must contain **exactly four Latin letters** (`A–Z`/`a–z`). Mixed or lowercase input is accepted and normalized to uppercase during processing.
-- Each ICAO must exist in the loaded airport database.
-- Ground speed must be a positive number.
-- Show a clear error and exit for invalid input, missing/unreadable CSV files, or other handled failures.
-- Re-prompting after an error is **not required** in v1.0.
-
-### User interface and design
-
-- **Initial interface:** console (CLI).
-- **CLI flow:** departure ICAO → arrival ICAO → ground speed → validation/calculation → results → optional TXT export → exit.
-- Generating another route in the same session is not required for v1.0.
-- Keep calculations and data-handling logic independent of console input/output, allowing automated testing and a possible later GUI.
-- **GUI framework:** TBD.
-- **GUI architecture:** TBD.
-- **Airport object form (class/record):** TBD during implementation.
-- **In-memory airport collection:** TBD during implementation.
-- **CSV parsing approach:** TBD during implementation.
-- Do not add unnecessary interfaces, layers, or frameworks without a concrete need.
-
-### Testing
-
-- **Automated test framework:** xUnit (works with Visual Studio and JetBrains Rider).
-- Unit tests for ICAO/ground-speed validation, distance, and flight-time calculations.
-- Integration tests for CSV loading, airport lookup, and TXT export.
-- Run regression tests after relevant changes.
-- Manually check the CLI flow and error messages.
-- **Workflow:** implement each feature, then add and run its tests before marking the task complete.
-- Prepare assessment-specific test plan, test log, error log, and usability-testing evidence separately.
+- User enters departure ICAO, arrival ICAO, and ground speed (KT).
+- ICAO input is normalized to uppercase, validated as four A–Z letters, and checked against the local airport database.
+- Airport records are loaded from CSV into a dictionary of typed `Airport` values.
+- Haversine calculates great-circle distance in NM; flight time is distance / ground speed.
+- CLI displays `DEP DCT ARR`, airport names, NM (two decimals), and HH:MM rounded to the nearest minute.
+- User chooses whether to export the result to a text file.
+- Errors produce readable messages and the CLI exits; re-prompting is not required.
+- Two events notify subscribed handlers: `RouteCalculated` and `RouteExported`.
 
 ## Implementation checklist
 
-### Phase 0 — Planning and assessment alignment
+### Phase 0 — Foundations and planning
 
-- [x] Agree on the v1.0 scope and constraints.
-- [x] Establish a clean `main` branch and retain the old implementation in `legacy`.
-- [x] Add a project README and Visual Studio-oriented `.gitignore`.
-- [x] Choose xUnit as the test framework.
-- [ ] Review the college assessment checklist against the planned implementation.
-- [ ] Ask the lecturer how the **two required event handlers** should be demonstrated, and whether a CLI satisfies the assessment; adjust the interface plan if necessary.
-- [ ] Draft requirements analysis and detailed design (including storyboard/interface description, algorithm or pseudocode, data dictionary, and functions).
+- [x] Agree on CLI scope and constraints.
+- [x] Establish `main` and archive the earlier implementation in `legacy`.
+- [x] Add README and .gitignore.
+- [x] Set up .NET 10 application and xUnit test project.
+- [x] Review assessment programming checklist against the implementation.
+- [ ] Complete college requirements analysis, interface design, detailed design, data dictionary, and algorithm descriptions.
+- [ ] Confirm with lecturer that the two custom C# events are accepted as the required event handlers, if not already confirmed.
 
-### Phase 1 — Project foundations
+### Phase 1 — Airport input and data
 
-- [ ] Confirm the C# project builds and runs as a CLI application.
-- [ ] Set up an xUnit test project.
-- [ ] Establish a simple separation between console interaction and reusable logic, without committing prematurely to a complex architecture.
+- [x] Implement ICAO validation and normalization.
+- [x] Implement positive, finite ground-speed validation.
+- [x] Define typed `Airport` record.
+- [x] Read CSV files and parse quoted CSV fields.
+- [x] Support the 11-column test CSV and 12-column main CSV layouts.
+- [x] Load airports into a dictionary and look up by normalized ICAO.
+- [x] Add tests for validators, model, CSV parsing/loading, and lookup.
 
-### Phase 2 — Input and airport data
+### Phase 2 — Calculations
 
-- [ ] Implement ICAO validation and normalization.
-- [ ] Implement ground-speed validation.
-- [ ] Add tests for both validators.
-- [ ] Define the typed airport model with property access.
-- [ ] Read airport records from the local CSV and store them in memory.
-- [ ] Look up airports by normalized ICAO.
-- [ ] Handle missing/unreadable CSV files and missing airports with clear errors.
-- [ ] Add tests for database loading and lookup.
+- [x] Implement Haversine great-circle distance in NM.
+- [x] Implement flight-time calculation with input validation.
+- [x] Display distance to two decimal places.
+- [x] Round duration to the nearest minute and display as HH:MM.
+- [x] Add automated calculation tests.
 
-### Phase 3 — Route calculations
+### Phase 3 — Console workflow and errors
 
-- [ ] Implement direct great-circle distance using Haversine.
-- [ ] Report distance in NM to two decimal places.
-- [ ] Implement estimated flight time from distance and ground speed; display `HH:MM` rounded to the nearest minute.
-- [ ] Add calculation tests using known inputs and expected results.
+- [x] Prompt for departure ICAO, arrival ICAO, and ground speed.
+- [x] Validate inputs and look up both airports.
+- [x] Calculate and display a direct route, distance, and duration.
+- [x] Handle invalid input, I/O errors, and unexpected exceptions through `try/catch`.
+- [x] Manually verify a successful CLI calculation.
+- [ ] Capture final success/error-case screenshots and document run results.
 
-### Phase 4 — CLI flow
+### Phase 4 — Export and events
 
-- [ ] Prompt for departure ICAO, arrival ICAO, and ground speed in the approved order.
-- [ ] Validate input and resolve airport records.
-- [ ] Display the route (`ICAO DCT ICAO`), airport names, distance, and time.
-- [ ] Display readable errors and exit rather than requiring retries.
-- [ ] Manually verify the full flow.
+- [x] Prompt the user to choose optional TXT export (Y/N).
+- [x] Write route, airport names, distance, speed, and duration to TXT.
+- [x] Create the export directory if missing; overwrite an earlier export.
+- [x] Raise `RouteCalculated` after completing calculations.
+- [x] Raise `RouteExported` after successfully writing the report.
+- [x] Subscribe two handlers and manually verify their messages.
+- [ ] Correct the directory typo `xports` to the intended `Exports` in `RouteExporter.cs`.
+- [ ] Add/check explicit exported-content and file-failure test evidence.
+- [ ] Decide whether to exclude the generated flight-plan file from version control.
 
-### Phase 5 — File export
+### Phase 5 — College assessment and release
 
-- [ ] Offer the user a choice to save the completed route.
-- [ ] Write a readable `.txt` report with both airports, distance, ground speed, and flight time.
-- [ ] Test exported content and file-writing failures.
+- [x] Implement modular classes, methods with parameters and returns, operators, selection/repetition, arrays, standard libraries, and file input/output.
+- [x] Implement exception handling and two event handlers.
+- [ ] Run the complete `dotnet test` suite after the latest changes and record the outcome.
+- [ ] Complete assessment test strategy, test cases, test logs, and error logs.
+- [ ] Complete usability test, record real results, and write recommendations.
+- [ ] Complete maintenance and user documentation, UI design, detailed design, and evidence screenshots.
+- [ ] Check every assessment checklist item and finalise the submission.
 
-### Phase 6 — College assessment and release
+## Known limitations and follow-ups
 
-- [ ] Verify the assessment's technical criteria, including **two event handlers**, standard libraries, arrays, operators, selection and repetition, modularity, parameters, file I/O, error handling, and algorithms.
-- [ ] Implement any assessment-required event-handling approach confirmed with the lecturer, without unnecessary features.
-- [ ] Complete requirements analysis and detailed design documents.
-- [ ] Complete test plan, test log, error log, and usability testing, including findings and recommendations.
-- [ ] Write user instructions and collect screenshots or video of the running application.
-- [ ] Run the complete xUnit suite and perform final manual/regression tests.
-- [ ] Update README to reflect what is actually implemented, and mark v1.0 complete when all approved requirements are met.
+- The current TXT path is relative to the working directory; `dotnet run` from inside `AeroRoute/` puts the output there.
+- `TimeSpan` formatting using `hh:mm` wraps its hour component after 24 hours. Normal short routes are unaffected, but longer durations need different formatting.
+- Answers other than `Y` currently skip export (there is no separate Y/N validation loop).
+- Direct-distance and constant-speed estimates are not a substitute for actual navigation planning.
 
 ## Working rules
 
-1. Work on **one clearly specified task at a time**, with acceptance criteria agreed before review.
-2. Implement first; write tests for that feature afterwards.
-3. Review against the actual task and assessment requirements, not hypothetical production-grade edge cases.
-4. Refactor where useful before committing.
-5. Aim for **one commit per completed feature or coherent milestone** on `main`.
-6. Update the README and assessment documentation as functionality becomes real.
-7. Keep `legacy` as an archive; do not use old code as the new implementation's blueprint.
+1. Work on one scoped task at a time.
+2. Implement first, then test the feature and review real bugs.
+3. Keep architecture simple and proportional to the college requirements.
+4. Make coherent commits for completed work.
+5. Do not invent test runs, usability results, or error-log entries.
 
 ## Beyond v1.0 — Backlog only
 
-These are **not** requirements for the initial release:
+These are **not** required for the college submission:
 
-- GUI application (framework and architecture **TBD**, unless required earlier for the assessment).
-- Import/export of Microsoft Flight Simulator `.pln` files.
-- Multi-leg routes and intermediate waypoints.
-- Airways, SIDs, and STARs.
-- SimBrief or other external integrations.
-- Wind, altitude, and aircraft-performance modelling.
+- GUI.
+- Microsoft Flight Simulator `.pln` import/export.
+- Waypoints, airways, SIDs/STARs, wind, altitude, and aircraft-performance calculations.
+- SimBrief or other service integration.
 
-## Safety and limitations
-
-AeroRoute provides simplified calculations for educational/simulation use. A direct great-circle route and constant-ground-speed estimate do not account for operational navigation constraints, winds, procedures, or aircraft limitations. **Do not use AeroRoute for real-world flight navigation or operations.**
+**Safety note:** AeroRoute is for education/simulation, not real-world flight operations.
