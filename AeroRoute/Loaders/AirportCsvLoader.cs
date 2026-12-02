@@ -8,6 +8,7 @@ namespace AeroRoute.Loaders
 {
     public class AirportCsvLoader
     {
+        // Read all source lines; the header is excluded when creating the dictionary.
         public string[] LoadAirportCsv(string path)
         {
             string[] file = File.ReadAllLines(path);
@@ -26,6 +27,7 @@ namespace AeroRoute.Loaders
             string[] columns = parser.ReadFields()
                 ?? throw new FormatException("Invalid CSV row.");
 
+            // The main CSV has an extra 'type' column; adjust the field indices.
             int offset = columns.Length == 12 ? 1 : 0;
 
             Airport airport = new Airport(

@@ -6,6 +6,7 @@ namespace AeroRoute.Services
 {
     public class AirportLookup
     {
+        // Return an airport from the in-memory dictionary or report an unknown ICAO.
         public Airport GetAirport(Dictionary<string, Airport> airports, string? icao)
         {
             icao = Validators.ValidateIcao(icao);

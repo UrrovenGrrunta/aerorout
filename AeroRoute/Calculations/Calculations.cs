@@ -4,6 +4,7 @@ namespace AeroRoute.Calculations
 {
     public class Calculations
     {
+        // Calculate the great-circle distance between two airports in nautical miles.
         public double CalculateHarversineDistance(double depLat, double depLon, double arrLat, double arrLon)
         {
             if (!double.IsFinite(depLat) 
@@ -59,6 +60,7 @@ namespace AeroRoute.Calculations
             return distance;
         }
 
+        // Return estimated flight duration in decimal hours (NM divided by KT).
         public double CalculateFlightTime(double distanceNm, double groundSpeed)
         {
             if (!double.IsFinite(distanceNm)

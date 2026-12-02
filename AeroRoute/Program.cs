@@ -13,6 +13,7 @@ public class Program
     private static readonly Services.RouteExporter RouteExporter = new();
     private static readonly EventHandlers.Handlers Handlers = new();
 
+    // Notifies subscribed handlers when the distance and flight time are ready.
     public static event EventHandler? RouteCalculated;
 
 
@@ -20,9 +21,11 @@ public class Program
     {
        try
         {
+            // Register both event handlers before any route operations begin.
             RouteCalculated += Handlers.OnRouteCalculated;
             RouteExporter.RouteExported += Handlers.OnRouteExported;
 
+            // Read airport data from the build output folder, where the CSV is copied.
             string path = Path.Combine(
                 AppContext.BaseDirectory,
                 "Data",
@@ -42,6 +45,7 @@ public class Program
             Console.Write("Enter ground speed (KT): ");
             groundSpeed = Validators.ValidateGroundSpeed(Console.ReadLine());
 
+            // Resolve validated ICAO codes into airport records with coordinates.
             Airport airportDep = Lookup.GetAirport(airports, depIcao);
             Airport airportArr = Lookup.GetAirport(airports, arrIcao);
 
@@ -54,10 +58,12 @@ public class Program
             TimeSpan flightTime = TimeSpan.FromHours(
                     Calculator.CalculateFlightTime(distance, groundSpeed)
                 );
+            // Round to a full minute before displaying the estimated HH:MM time.
             flightTime = TimeSpan.FromMinutes(
                     Math.Round(flightTime.TotalMinutes, MidpointRounding.AwayFromZero)
                 );
 
+            // Raise the calculation event only after both calculations succeed.
             RouteCalculated?.Invoke(null, EventArgs.Empty);
             Console.WriteLine($"Route: {airportDep.Icao} DCT {airportArr.Icao}");
 
@@ -71,6 +77,7 @@ public class Program
             Console.Write("Export flight plan to TXT? (Y/N): ");
             string? exportChoice = Console.ReadLine();
 
+            // Export only when the user explicitly enters Y (case-insensitive).
             if (exportChoice?.Trim().Equals("Y", StringComparison.OrdinalIgnoreCase) == true)
             {
                 Console.WriteLine($"Route exported to: {RouteExporter.Export(airportDep, airportArr, distance, groundSpeed, flightTime)}");
@@ -78,6 +85,7 @@ public class Program
 
         }
 
+        // Show a readable error and exit rather than repeating the input prompts.
         catch (ArgumentException ex)
         {
             Console.WriteLine($"PAN PAN PAN!\nInvalid input: {ex.Message}");

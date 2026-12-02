@@ -13,6 +13,7 @@ public class Validators
         }
         icao = icao.Trim().ToUpper(); 
 
+        // ICAO identifiers must contain four Latin letters, not arbitrary Unicode letters.
         foreach (char symbol in icao) 
         {
             if (symbol < 'A' || symbol > 'Z')
@@ -27,6 +28,7 @@ public class Validators
 
         return icao;
     }
+    // Convert user-entered speed to a positive, finite number of knots.
     public static double ValidateGroundSpeed(string? speed)
     {
         double groundSpeed;
