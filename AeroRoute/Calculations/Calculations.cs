@@ -29,14 +29,51 @@ namespace AeroRoute.Calculations
             double radDepLon = depLon * (pi /180.0);
             double radArrLat = arrLat * (pi /180.0);
             double radArrLon = arrLon * (pi /180.0);
-            double deltaLat = radArrLat - raddepLat;
-            double delttoLon = arrLon - arrLat;
             
-            double distance = 0.0;
+            double deltaLat = radArrLat - radDepLat;
+            double deltaLon = arrLon - radDepLon;
+            
+            const double R = 3440.07; // Where R - the approximate average radius of the Earth
 
-            const double R = 3440.07;
+            double part_one = Math.Pow(Math.Sin(deltaLat / 2), 2);
+            double part_two = Math.Cos(radDepLat) * Math.Cos(radArrLat) * Math.Pow(Math.Sin(deltaLon / 2), 2);
+            double a = part_two + part_one;
+            if (a < 0.0)
+            {
+                a = 0.0;
+            }
 
+            if (a > 1.0)
+            {
+                a = 1.0;
+            }
+
+            double c = Math.Atan2(Math.Sqrt(a), Math.Sqrt(1 - a)); // Where C is central angle
+
+            double distance = c * R;
+            
             return distance;
-        }  
+        }
+
+        public double CalculateFlightTime(double distanceNm, double groundSpeed)
+        {
+            if (!double.IsFinite(distanceNm)
+                || !double.IsFinite(groundSpeed))
+            {
+                throw new ArgumentException("Distance and ground speed must be finite numbers");
+            }
+
+            if (distanceNm < 0.0)
+            {
+                throw new ArgumentException("Distance cannot be negative.");
+            }
+
+            if (groundSpeed <= 0.0)
+            {
+                throw new ArgumentException("Ground speed must be greater than zero.");
+            }
+            double time = distanceNm / groundSpeed;
+            return time;
+        }
     }  
 }
